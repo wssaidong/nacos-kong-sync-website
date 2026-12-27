@@ -1,0 +1,185 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BASE, url } from '../lib/site';
+
+const title = 'nacos-kong-sync — Automatically sync Nacos service config changes to Kong gateway';
+const description =
+  'nacos-kong-sync watches Nacos service instances and applies them to Kong Upstreams and Targets, with multi-cluster replication, a web console, an admin API, CLI and MCP tooling, and reconciliation self-healing.';
+---
+
+<BaseLayout title={title} description={description} path="/" active="home">
+  <section class="hero">
+    <div class="container">
+      <h1>Automatically sync Nacos service config changes to <span class="grad">Kong gateway</span></h1>
+      <p class="sub">
+        nacos-kong-sync watches the instances registered in Nacos and applies them to Kong as Upstream and
+        Target entries, so traffic through Kong always lands on instances that are currently registered. It
+        writes only Upstreams and Targets — Services and Routes stay managed by your existing workflow.
+      </p>
+      <div class="hero-cta">
+        <a class="btn primary" href={url('/docs/quickstart/')}>Get Started</a>
+        <a class="btn ghost" href={url('/docs/')}>Documentation</a>
+        <a
+          class="btn ghost"
+          href="https://github.com/wssaidong/nacos-kong-sync"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path
+              d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+            ></path>
+          </svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container">
+      <h2 class="section-title">Features</h2>
+      <p class="section-sub">Everything runs standalone with a built-in admin API and SQLite storage; a single deployment centrally manages multiple Kong clusters.</p>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <span class="icon" aria-hidden="true">🔁</span>
+          <h3>Multi-cluster replication</h3>
+          <p>
+            Fan each subscription out to additional Kong clusters for disaster recovery, with per-cluster
+            <code>sync_policy</code> overrides (e.g. downweight at the DR site), independent per-target
+            backoff, and cluster-aware status and events.
+          </p>
+        </div>
+        <div class="feature-card">
+          <span class="icon" aria-hidden="true">🔔</span>
+          <h3>Webhook triggers &amp; alerts</h3>
+          <p>
+            Trigger reconciliation over HTTP via <code>{'POST /api/v1/registries/{name}/notify'}</code>.
+            Drift alerts, staleness detection, and data-consistency rates surface problems in the web
+            console, structured logs, and Prometheus metrics.
+          </p>
+        </div>
+        <div class="feature-card">
+          <span class="icon" aria-hidden="true">🤖</span>
+          <h3>MCP Server &amp; CLI</h3>
+          <p>
+            Drive everything through the <code>bin/nks</code> CLI or 15 MCP tools over stdio — thin clients
+            of the admin API with semantics identical to REST. Plug the MCP server into Claude Code or any
+            MCP client.
+          </p>
+        </div>
+        <div class="feature-card">
+          <span class="icon" aria-hidden="true">📦</span>
+          <h3>Helm &amp; Docker</h3>
+          <p>
+            Multi-arch images on GHCR and a Helm chart published to OCI, with SQLite PVC persistence, health
+            probes, and a single-replica file lock that prevents split-brain reconciliation.
+          </p>
+        </div>
+        <div class="feature-card">
+          <span class="icon" aria-hidden="true">🧲</span>
+          <h3>Reconciliation self-healing</h3>
+          <p>
+            500 ms merged triggers plus 30 s periodic reconciliation, three tiers of empty-result grace,
+            409/404 conflict recovery, and exponential backoff. If the syncer goes down, Kong keeps serving
+            the targets from the last successful sync.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container">
+      <h2 class="section-title">Install</h2>
+      <p class="section-sub">Run the container, install the Helm chart, or connect an AI client over MCP. Requires an <code>NKS_API_KEY</code>; without it everything except health checks returns 401.</p>
+      <div class="install-grid">
+        <div class="install-block">
+          <span class="label">Docker</span>
+          <pre><code>docker run --rm -p 8080:8080 \
+  -e NKS_API_KEY=dev-key \
+  -e NKS_DATA_DIR=/data \
+  -v nks-data:/data \
+  ghcr.io/wssaidong/nacos-kong-sync:0.5.0</code></pre>
+        </div>
+        <div class="install-block">
+          <span class="label">Helm</span>
+          <pre><code>kubectl create secret generic nacos-kong-sync-api-key \
+  --from-literal=api-key='replace-with-a-long-random-key'
+helm install nacos-kong-sync oci://ghcr.io/wssaidong/charts/nacos-kong-sync \
+  --version 0.5.0 \
+  --namespace nacos-kong-sync --create-namespace \
+  --set existingSecret=nacos-kong-sync-api-key</code></pre>
+        </div>
+        <div class="install-block">
+          <span class="label">MCP · Claude Code</span>
+          <pre><code>{`{
+  "mcpServers": {
+    "nacos-kong-sync": {
+      "command": "java",
+      "args": [
+        "-jar", "/opt/nacos-kong-sync/nacos-kong-sync-0.3.0.jar", "--mcp",
+        "--server", "http://127.0.0.1:8080"
+      ],
+      "env": { "NKS_API_KEY": "replace-with-your-key" }
+    }
+  }
+}`}</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container">
+      <h2 class="section-title">See it in action</h2>
+      <p class="section-sub">
+        Screenshots from a real running demo environment (compose with Nacos 2.5.5 + Kong 3.9.2, two
+        subscriptions, multi-instance multi-weight targets, and one drain record).
+      </p>
+      <div class="shot-grid">
+        <figure class="shot wide">
+          <img
+            src={`${BASE}/images/console-subscriptions.png`}
+            alt="Web console subscriptions list with live sync status"
+            loading="lazy"
+          />
+          <figcaption>
+            Web console (<code>http://&lt;host&gt;:8080/</code>) — subscriptions with live sync status.
+          </figcaption>
+        </figure>
+        <figure class="shot">
+          <img
+            src={`${BASE}/images/console-subscription-detail.png`}
+            alt="Subscription detail drawer showing expected and actual targets"
+            loading="lazy"
+          />
+          <figcaption>
+            Subscription detail drawer: expected/actual target details, including Kong target id and weight.
+          </figcaption>
+        </figure>
+        <figure class="shot">
+          <img
+            src={`${BASE}/images/console-subscription-drain.png`}
+            alt="Drain in progress with zero-weighted targets"
+            loading="lazy"
+          />
+          <figcaption>
+            Drain in progress: all <code>analytics-api</code> instances were deregistered from Nacos; targets
+            are zero-weighted while in-flight requests drain, then removed when <code>drain_sec</code> elapses.
+          </figcaption>
+        </figure>
+        <figure class="shot wide">
+          <img
+            src={`${BASE}/images/cli-terminal.png`}
+            alt="bin/nks CLI terminal output"
+            loading="lazy"
+          />
+          <figcaption>
+            CLI (<code>bin/nks</code>) — a thin client of the admin API with semantics identical to REST.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

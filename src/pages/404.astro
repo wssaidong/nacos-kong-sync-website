@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/site';
+---
+
+<BaseLayout title="Page not found — nacos-kong-sync" description="Page not found." path="/404.html">
+  <section class="hero">
+    <div class="container">
+      <h1>404</h1>
+      <p class="sub">This page does not exist.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href={url('/')}>Back to home</a>
+        <a class="btn ghost" href={url('/docs/')}>Documentation</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
