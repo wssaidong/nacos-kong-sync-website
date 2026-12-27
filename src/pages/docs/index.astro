@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { url } from '../../lib/site';
+
+const pages = (await getCollection('docs')).sort((a, b) => a.data.order - b.data.order);
+const title = 'Documentation — nacos-kong-sync';
+const description = 'Guides for nacos-kong-sync: quickstart, configuration, multi-cluster replication, webhook triggers and alerts, MCP & CLI, and FAQ.';
+---
+
+<BaseLayout title={title} description={description} path="/docs/" active="docs">
+  <section class="block">
+    <div class="container">
+      <h1 class="section-title">Documentation</h1>
+      <p class="section-sub">Everything you need to run nacos-kong-sync against your Nacos registries and Kong clusters.</p>
+      <div class="doc-card-grid">
+        {
+          pages.map((e) => (
+            <a class="doc-card" href={url(`/docs/${e.id}/`)}>
+              <h3>{e.data.title}</h3>
+              <p>{e.data.description}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
