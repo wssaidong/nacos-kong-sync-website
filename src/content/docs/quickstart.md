@@ -20,7 +20,7 @@ docker run --rm -p 8080:8080 \
   -e NKS_API_KEY=dev-key \
   -e NKS_DATA_DIR=/data \
   -v nks-data:/data \
-  ghcr.io/wssaidong/nacos-kong-sync:0.7.0
+  ghcr.io/wssaidong/nacos-kong-sync:0.8.0
 ```
 
 **Helm** (chart published to `oci://ghcr.io/wssaidong/charts`, requires an API key Secret):
@@ -29,7 +29,7 @@ docker run --rm -p 8080:8080 \
 kubectl create secret generic nacos-kong-sync-api-key \
   --from-literal=api-key='replace-with-a-long-random-key'
 helm install nacos-kong-sync oci://ghcr.io/wssaidong/charts/nacos-kong-sync \
-  --version 0.7.0 \
+  --version 0.8.0 \
   --namespace nacos-kong-sync --create-namespace \
   --set existingSecret=nacos-kong-sync-api-key \
   --set grafanaDashboard.enabled=true  # optional: bundle the Grafana dashboard

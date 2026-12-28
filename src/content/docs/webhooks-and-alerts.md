@@ -54,13 +54,13 @@ curl -sS -X POST http://127.0.0.1:8080/api/v1/registries/nacos-a/notify \
 
 ## Grafana dashboard
 
-A Grafana dashboard for the metrics above is bundled with the Helm chart — 29 panels in six groups (sync loop, consistency, target changes, events, health, engine), with metric names corresponding one-to-one to the app's Micrometer registrations. The dashboard JSON ships at `charts/nacos-kong-sync/files/grafana-dashboard.json` in the main repository, and a `subscription` template variable filters all panels.
+A Grafana dashboard for the metrics above is bundled with the Helm chart — 34 panels in seven groups (sync loop, consistency, target changes, events, health, engine, notifications & percentiles), with metric names corresponding one-to-one to the app's Micrometer registrations. Since v0.8.0 the dashboard also charts reconcile-duration percentiles (`nks_reconcile_duration_seconds` quantiles 0.5 / 0.95 / 0.99). The dashboard JSON ships at `charts/nacos-kong-sync/files/grafana-dashboard.json` in the main repository, and a `subscription` template variable filters all panels.
 
 **Path 1 — kube-prometheus-stack sidecar (recommended in cluster).** The `grafanaDashboard.enabled` value (default `false`) renders the dashboard as a ConfigMap labeled `grafana_dashboard: "1"`. With the Grafana sidecar's dashboards enabled (`sidecar.dashboards.enabled=true` + `sidecar.dashboards.label=grafana_dashboard`), it is loaded automatically from the Grafana namespace (`sidecar.dashboards.searchNamespace` controls the scope):
 
 ```bash
 helm upgrade --install nacos-kong-sync oci://ghcr.io/wssaidong/charts/nacos-kong-sync \
-  --version 0.7.0 \
+  --version 0.8.0 \
   --namespace nacos-kong-sync --create-namespace \
   --set existingSecret=nacos-kong-sync-api-key \
   --set grafanaDashboard.enabled=true
