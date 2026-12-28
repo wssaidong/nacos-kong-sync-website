@@ -84,6 +84,7 @@ Secrets are never stored in the database: Kong and Nacos configurations only ref
 - **`target_tags`**: `from_metadata` maps instance metadata keys to tag keys, `fixed` adds constant tags. Only applied when tags rules are configured, so external tags are untouched.
 - **`drain_sec`**: graceful drain — enter `DRAINING`, set weight to 0 first, then `DELETE` after the timer; instances coming back cancel the drain.
 - **`reconcile_upstream_config`**: whitelisted comparison of `algorithm`/hash fields/`healthchecks`/`slots`, merged into a single `PATCH` when drift is found.
+- **`canary`**: percentage-based canary release — see [Canary releases](#canary-releases-new-in-v090) below.
 
 Example — fixed weight with graceful drain:
 
@@ -96,6 +97,32 @@ Example — fixed weight with graceful drain:
   }
 }
 ```
+
+### Canary releases (new in v0.9.0)
+
+The optional `canary` block splits a subscription's instances into a canary group and a base group by instance metadata, then gives the canary group a fixed percentage of the service's total traffic:
+
+```json
+{
+  "sync_policy": {
+    "canary": {
+      "match": { "metadata": { "version": "v2" } },
+      "weight_percent": 10
+    }
+  }
+}
+```
+
+- **`match.metadata`** — exactly one `key=value` condition (e.g. `version=v2`). Instances whose metadata match it form the canary group; everyone else stays in the base group.
+- **`weight_percent`** (0–100) — the canary group's share of the whole service's traffic.
+
+How the weights stack: **between-group ratio first, then the existing in-group strategy** — within each group, weights are normalized by the existing `weight_strategy` (scale/raw/normalize/fixed), and the canary group's normalized share is then scaled to `weight_percent` of the total. Behavior without `canary` configured is byte-for-byte the old behavior.
+
+Operational notes:
+
+- **Empty canary group falls back to base** — if no instance currently matches (e.g. no `version=v2` pods), 100% of traffic stays on base; no 503s, no manual intervention. A 100% `weight_percent` is equivalent to a full release.
+- **Hot update** — change `weight_percent` with a subscription PUT and the new ratio applies on the next reconcile immediately, so a rollout can go 10% → 50% → 100% without restarting anything.
+- **Three entry points** — REST subscription create/update, CLI (`--sync-policy` JSON), and MCP (`subscription_update`) all pass the block through; canary-driven target adjustments are counted in the `nks.targets.changes` metric like any other change.
 
 ## Kong cluster options
 
