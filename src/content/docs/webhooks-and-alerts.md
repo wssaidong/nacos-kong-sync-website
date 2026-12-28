@@ -60,7 +60,7 @@ A Grafana dashboard for the metrics above is bundled with the Helm chart — 34 
 
 ```bash
 helm upgrade --install nacos-kong-sync oci://ghcr.io/wssaidong/charts/nacos-kong-sync \
-  --version 0.8.0 \
+  --version 0.9.0 \
   --namespace nacos-kong-sync --create-namespace \
   --set existingSecret=nacos-kong-sync-api-key \
   --set grafanaDashboard.enabled=true

@@ -131,14 +131,14 @@ const description =
   -e NKS_API_KEY=dev-key \
   -e NKS_DATA_DIR=/data \
   -v nks-data:/data \
-  ghcr.io/wssaidong/nacos-kong-sync:0.8.0</code></pre>
+  ghcr.io/wssaidong/nacos-kong-sync:0.9.0</code></pre>
         </div>
         <div class="install-block">
           <span class="label">Helm</span>
           <pre><code>kubectl create secret generic nacos-kong-sync-api-key \
   --from-literal=api-key='replace-with-a-long-random-key'
 helm install nacos-kong-sync oci://ghcr.io/wssaidong/charts/nacos-kong-sync \
-  --version 0.8.0 \
+  --version 0.9.0 \
   --namespace nacos-kong-sync --create-namespace \
   --set existingSecret=nacos-kong-sync-api-key \
   --set grafanaDashboard.enabled=true  # optional: bundle the Grafana dashboard</code></pre>
