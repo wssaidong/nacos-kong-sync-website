@@ -89,10 +89,12 @@ const description =
           <span class="icon" aria-hidden="true">📊</span>
           <h3>Grafana dashboard</h3>
           <p>
-            A 29-panel dashboard (sync loop, consistency, target changes, events, health, engine) bundled
-            with the Helm chart — <code>grafanaDashboard.enabled=true</code> is the one switch, and the
-            rendered ConfigMap is auto-discovered by the kube-prometheus-stack sidecar. Manual JSON import
-            also works.
+            A 34-panel dashboard (sync loop, consistency, target changes, events, health, engine,
+            notifications &amp; percentiles) bundled with the Helm chart —{' '}
+            <code>grafanaDashboard.enabled=true</code> is the one switch, and the rendered ConfigMap is
+            auto-discovered by the kube-prometheus-stack sidecar. Manual JSON import also works. New in
+            v0.8.0: reconcile-duration percentiles — <code>nks_reconcile_duration_seconds</code> P50/P95/P99
+            panels.
           </p>
         </div>
         <div class="feature-card">
@@ -129,14 +131,14 @@ const description =
   -e NKS_API_KEY=dev-key \
   -e NKS_DATA_DIR=/data \
   -v nks-data:/data \
-  ghcr.io/wssaidong/nacos-kong-sync:0.7.0</code></pre>
+  ghcr.io/wssaidong/nacos-kong-sync:0.8.0</code></pre>
         </div>
         <div class="install-block">
           <span class="label">Helm</span>
           <pre><code>kubectl create secret generic nacos-kong-sync-api-key \
   --from-literal=api-key='replace-with-a-long-random-key'
 helm install nacos-kong-sync oci://ghcr.io/wssaidong/charts/nacos-kong-sync \
-  --version 0.7.0 \
+  --version 0.8.0 \
   --namespace nacos-kong-sync --create-namespace \
   --set existingSecret=nacos-kong-sync-api-key \
   --set grafanaDashboard.enabled=true  # optional: bundle the Grafana dashboard</code></pre>
@@ -195,7 +197,7 @@ helm install nacos-kong-sync oci://ghcr.io/wssaidong/charts/nacos-kong-sync \
             loading="lazy"
           />
           <figcaption>
-            New in v0.7.0 — the detail drawer's <em>Topology view</em> tab: a pure-SVG mapping of
+            The detail drawer's <em>Topology view</em> tab: a pure-SVG mapping of
             subscription → Nacos instances → Kong targets, with three-color status (online green /
             draining yellow / drift red) refreshed every 2 seconds.
           </figcaption>
@@ -228,8 +230,9 @@ helm install nacos-kong-sync oci://ghcr.io/wssaidong/charts/nacos-kong-sync \
             loading="lazy"
           />
           <figcaption>
-            New in v0.7.0 — the Grafana dashboard bundled with the Helm chart (29 panels in six groups),
-            from the live demo environment. Enable with <code>--set grafanaDashboard.enabled=true</code>.
+            The Grafana dashboard bundled with the Helm chart (34 panels in seven groups), from the live
+            demo environment — now with reconcile-duration percentiles P50/P95/P99. Enable with{' '}
+            <code>--set grafanaDashboard.enabled=true</code>.
           </figcaption>
         </figure>
       </div>

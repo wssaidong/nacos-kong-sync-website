@@ -1,6 +1,6 @@
 ---
 title: MCP & CLI
-description: Manage nacos-kong-sync from your terminal with bin/nks, or from AI clients over the MCP stdio server.
+description: Manage nacos-kong-sync from your terminal with bin/nks, or from AI clients over the MCP stdio server or the remote HTTP endpoint.
 order: 5
 ---
 
@@ -39,7 +39,7 @@ Failures exit non-zero with a readable error on stderr, and every level has `--h
 
 `--mcp` mode exposes the same REST capabilities as MCP tools to AI clients, over stdio, implemented with the official `io.modelcontextprotocol` Java SDK. This mode only runs the stdio tool loop: no web/reconciler is started, no data directory is read or written, and `.nks-lock` is untouched — the main nks instance keeps running independently, so AI clients starting/stopping MCP processes per session never interfere with the reconciler singleton.
 
-Tool surface (16 tools as of v0.7.0, mirroring the CLI):
+Tool surface (16 tools as of v0.8.0, mirroring the CLI):
 
 - `subscription_list`, `subscription_get`, `subscription_create`, `subscription_update`, `subscription_delete` (with `cleanup` / `dryRun` arguments)
 - `subscription_resume` — recover a subscription in the explicit `cleaning_failed` state: `action: resume_sync` resumes syncing and keeps the bindings (a no-op on regular subscriptions), `action: continue_cleanup` retries the cleanup until the subscription is deleted (retriable on failure) (added in v0.7.0)
@@ -69,3 +69,38 @@ Copy-paste ready `mcpServers` entry for `~/.claude.json` or the project `.mcp.js
 ```
 
 The same pattern works for any MCP-compatible client: run the jar with `--mcp`, point `--server` at your nacos-kong-sync instance, and pass the API key through the `NKS_API_KEY` environment variable.
+
+## Remote MCP over HTTP (new in v0.8.0)
+
+The main application also exposes the same tool surface as a remote MCP server at `http://<host>:<port>/mcp` (official MCP SDK streamable HTTP transport), so a team shares one always-on instance instead of configuring the stdio launcher per user. The endpoint sits behind the same `X-API-Key` gate as the admin API — send the server's `NKS_API_KEY` value in the `X-API-Key` header; requests without or with a wrong key get `401`. The two modes coexist: `--mcp` stdio keeps working unchanged, and both register the identical 16 tools (asserted by tests). MCP tool calls go through the local admin REST layer, so `.nks-lock` semantics are untouched.
+
+### Claude Code configuration (remote)
+
+Copy-paste ready `mcpServers` entry for `~/.claude.json` or the project `.mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "nacos-kong-sync": {
+      "type": "http",
+      "url": "http://127.0.0.1:8080/mcp",
+      "headers": { "X-API-Key": "replace-with-your-key" }
+    }
+  }
+}
+```
+
+### Cursor configuration (remote)
+
+`~/.cursor/mcp.json`, or **Settings → MCP → Add MCP server** with type `HTTP`, URL `http://<host>:8080/mcp`, header name `X-API-Key`, and the server's API key as the value:
+
+```json
+{
+  "mcpServers": {
+    "nacos-kong-sync": {
+      "url": "http://127.0.0.1:8080/mcp",
+      "headers": { "X-API-Key": "replace-with-your-key" }
+    }
+  }
+}
+```
