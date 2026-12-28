@@ -22,6 +22,7 @@ bin/nks subscription create --name demo --kong-cluster kong-local --registry nac
   --services demo-svc --namespace public
 bin/nks subscription update demo --services '["a","b"]'   # only submitted fields change
 bin/nks subscription delete demo --cleanup --dry-run      # cleanup preview; drop --dry-run to execute
+bin/nks subscription resume demo --action resume_sync     # recover a cleaning_failed subscription (or continue_cleanup)
 bin/nks subscription status demo
 bin/nks subscription events demo --service demo-svc --limit 20
 bin/nks subscription sync demo
@@ -38,9 +39,10 @@ Failures exit non-zero with a readable error on stderr, and every level has `--h
 
 `--mcp` mode exposes the same REST capabilities as MCP tools to AI clients, over stdio, implemented with the official `io.modelcontextprotocol` Java SDK. This mode only runs the stdio tool loop: no web/reconciler is started, no data directory is read or written, and `.nks-lock` is untouched — the main nks instance keeps running independently, so AI clients starting/stopping MCP processes per session never interfere with the reconciler singleton.
 
-Tool surface (15 tools as of v0.5.0, mirroring the CLI):
+Tool surface (16 tools as of v0.7.0, mirroring the CLI):
 
 - `subscription_list`, `subscription_get`, `subscription_create`, `subscription_update`, `subscription_delete` (with `cleanup` / `dryRun` arguments)
+- `subscription_resume` — recover a subscription in the explicit `cleaning_failed` state: `action: resume_sync` resumes syncing and keeps the bindings (a no-op on regular subscriptions), `action: continue_cleanup` retries the cleanup until the subscription is deleted (retriable on failure) (added in v0.7.0)
 - `subscription_status`, `subscription_events`, `subscription_sync`
 - `subscription_targets_list`, `subscription_targets_add`, `subscription_targets_update`, `subscription_targets_remove` — multi-cluster replication rule management (added in v0.5.0)
 - `registry_list`, `registry_notify`, `kong_cluster_list`
