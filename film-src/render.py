@@ -92,6 +92,8 @@ def ducks():
 def master():
     import stage as st
     pic = OUT / "picture.mp4"
+    for stale in (pic, OUT / "master.mp4", OUT / "cues.json"):
+        stale.unlink(missing_ok=True)
     st.render(scene.scene, pic, DUR, fps=FPS, samples=samples_for, shutter=0.42,
               crf=15, cuts=CUTS, threads=4,
               cache=OUT / "parts", chunk=240,
@@ -99,7 +101,7 @@ def master():
                       ROOT / "fonts" / "JetBrainsMono.ttf",
                       ROOT.parent / "public" / "images" / "console-topology.png",
                       ROOT.parent / "public" / "images" / "grafana-sync-loop.jpeg"],
-              revision="v1")
+              revision="v2")
     st.finish(pic, OUT / "master.mp4", DUR, FPS,
               bed=(ROOT / "audio" / "sb_resonance.mp3", 7.9125), cues=cues(),
               ducks=ducks(), fade=2.2, log=OUT / "cues.json")

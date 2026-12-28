@@ -342,11 +342,11 @@ DOCKER_CMD = [
     "docker run --rm -p 8080:8080 \\",
     "  -e NKS_API_KEY=dev-key \\",
     "  -e NKS_DATA_DIR=/data -v nks-data:/data \\",
-    "  ghcr.io/wssaidong/nacos-kong-sync:0.8.0",
+    "  ghcr.io/wssaidong/nacos-kong-sync:0.9.0",
 ]
 CMD_TEXT = " ".join(DOCKER_CMD)
 TYPE_START, TYPE_END = 470, 586
-CMD_SHORT = "$ docker run ... nacos-kong-sync:0.8.0"
+CMD_SHORT = "$ docker run ... nacos-kong-sync:0.9.0"
 
 
 def terminal_geom(n):

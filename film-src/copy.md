@@ -17,8 +17,10 @@ Real-footage attribution chips are burned into the act-3 shots
 
 ## Truthful-claim notes
 
-- The product has no outbound alert webhook; alerts surface in console/logs/metrics.
-  The film shows console + Grafana surfacing (no phone-push claim).
+- Since v0.6.0 the product ships an outbound alert webhook (notifications V9,
+  upstream issue #29). The film itself makes no alerting claim either way —
+  it only shows console + Grafana surfacing, no phone-push shot.
 - Weights (100 → 0 amber drain → 100) mirror the real drain behavior
   (drain_sec zero-weighting before removal).
-- docker run command matches the site quickstart exactly (image tag 0.8.0).
+- docker run command matches the site quickstart exactly (image tag 0.9.0,
+  site-wide v0.9.0 sync).
