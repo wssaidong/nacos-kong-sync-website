@@ -36,6 +36,39 @@ const description =
     </div>
   </section>
 
+  <section class="block" id="demo">
+    <div class="container">
+      <h2 class="section-title">Watch the 40-second demo</h2>
+      <p class="section-sub">
+        The full sync loop in motion: stale targets, one container, live weights, and the console +
+        Grafana views. Muted autoplay below — click for sound. Real console and Grafana footage
+        appear at 0:22–0:31.
+      </p>
+      <figure class="demo-figure">
+        <div class="demo-frame">
+          <video
+            src={`${BASE}/film/nacos-kong-sync-demo.mp4`}
+            poster={`${BASE}/film/poster.jpg`}
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-label="nacos-kong-sync 40-second film"
+          >
+            <track kind="captions" src={`${BASE}/film/demo.vtt`} srclang="en" label="English" />
+          </video>
+          <button class="sound-btn" type="button">▶ Watch with sound</button>
+        </div>
+        <figcaption>
+          Product film rendered from <code>film-src/</code> — animated stages are vector; console
+          and Grafana shots use real demo-environment footage (<code>public/images/</code>). Music:
+          “Resonance” by Scott Buckley (CC-BY 4.0). Sound effects: Kenney interface sounds (CC0).
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="block">
     <div class="container">
       <h2 class="section-title">Features</h2>
@@ -239,3 +272,61 @@ helm install nacos-kong-sync oci://ghcr.io/wssaidong/charts/nacos-kong-sync \
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .demo-figure {
+    margin: 0;
+  }
+  .demo-frame {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--panel-edge);
+    background: var(--code-bg);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  }
+  .demo-frame video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .sound-btn {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    border: 1px solid var(--panel-edge);
+    background: rgba(11, 16, 32, 0.82);
+    color: var(--text);
+    font-size: 13px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .sound-btn:hover {
+    background: var(--panel);
+    transform: translateY(-1px);
+  }
+  .demo-figure figcaption {
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+</style>
+
+<script>
+  const demo = document.querySelector('.demo-frame');
+  if (demo) {
+    const video = demo.querySelector('video');
+    const btn = demo.querySelector('.sound-btn');
+    btn?.addEventListener('click', () => {
+      if (!video) return;
+      video.muted = false;
+      video.controls = true;
+      video.currentTime = 0;
+      video.play();
+      btn.remove();
+    });
+  }
+</script>

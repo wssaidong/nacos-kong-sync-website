@@ -6,6 +6,8 @@ order: 1
 
 # Quickstart
 
+New to the project? [Watch the 40-second demo](/nacos-kong-sync-website/#demo) on the home page for the full sync loop in motion.
+
 nacos-kong-sync runs standalone with a built-in admin API and SQLite storage. You need:
 
 - A **Kong 3.x** cluster reachable over its Admin API (the version is probed at registration time; non-3.x is rejected with `422`).

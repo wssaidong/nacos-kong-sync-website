@@ -1,0 +1,615 @@
+{
+  "joins": [
+    {
+      "beat": 8,
+      "first": 690,
+      "contact": 727,
+      "last": 760,
+      "carry": "",
+      "motion": "lift",
+      "label": "The command becomes the live pipeline"
+    }
+  ],
+  "passages": [
+    {
+      "first": 0,
+      "stop": 30,
+      "lead": "image",
+      "count": 1,
+      "seconds": 0.5
+    },
+    {
+      "first": 96,
+      "stop": 168,
+      "lead": "object",
+      "count": 1,
+      "seconds": 1.2
+    },
+    {
+      "first": 330,
+      "stop": 439,
+      "lead": "image",
+      "count": 1,
+      "seconds": 1.8167
+    },
+    {
+      "first": 470,
+      "stop": 727,
+      "lead": "ui",
+      "count": 1,
+      "seconds": 4.2833
+    },
+    {
+      "first": 727,
+      "stop": 830,
+      "lead": "image",
+      "count": 1,
+      "seconds": 1.7167
+    },
+    {
+      "first": 830,
+      "stop": 900,
+      "lead": "object",
+      "count": 1,
+      "seconds": 1.1667
+    },
+    {
+      "first": 1050,
+      "stop": 1090,
+      "lead": "object",
+      "count": 1,
+      "seconds": 0.6667
+    },
+    {
+      "first": 1180,
+      "stop": 1297,
+      "lead": "object",
+      "count": 1,
+      "seconds": 1.95
+    },
+    {
+      "first": 1297,
+      "stop": 1330,
+      "lead": "ui",
+      "count": 1,
+      "seconds": 0.55
+    },
+    {
+      "first": 1520,
+      "stop": 1615,
+      "lead": "ui",
+      "count": 2,
+      "seconds": 1.5833
+    },
+    {
+      "first": 2060,
+      "stop": 2304,
+      "lead": "type",
+      "count": 1,
+      "seconds": 4.0667
+    }
+  ],
+  "script": {
+    "lines": [
+      {
+        "frame": 30,
+        "first": 30,
+        "until": 170,
+        "line": "Your instances just changed.",
+        "words": 4,
+        "seconds": 2.3333,
+        "role": "exception"
+      },
+      {
+        "frame": 168,
+        "first": 190,
+        "until": 330,
+        "line": "Your Kong targets didn't.",
+        "words": 4,
+        "seconds": 2.3333,
+        "role": "exception"
+      },
+      {
+        "frame": 439,
+        "first": 462,
+        "until": 660,
+        "line": "One container keeps them in sync.",
+        "words": 6,
+        "seconds": 3.3,
+        "role": "promise"
+      },
+      {
+        "frame": 900,
+        "first": 900,
+        "until": 1040,
+        "line": "Instances become targets. Live.",
+        "words": 4,
+        "seconds": 2.3333,
+        "role": "proof"
+      },
+      {
+        "frame": 1090,
+        "first": 1090,
+        "until": 1236,
+        "line": "Weights track every change.",
+        "words": 4,
+        "seconds": 2.4333,
+        "role": "proof"
+      },
+      {
+        "frame": 1330,
+        "first": 1330,
+        "until": 1520,
+        "line": "The whole mapping, at a glance.",
+        "words": 6,
+        "seconds": 3.1667,
+        "role": "proof"
+      },
+      {
+        "frame": 1615,
+        "first": 1615,
+        "until": 1790,
+        "line": "Drift turns red. P95 stays in view.",
+        "words": 7,
+        "seconds": 2.9167,
+        "role": "proof"
+      },
+      {
+        "frame": 1879,
+        "first": 1910,
+        "until": 2050,
+        "line": "Stop babysitting Kong targets.",
+        "words": 4,
+        "seconds": 2.3333,
+        "role": "promise"
+      }
+    ],
+    "clear_intervals": [
+      [
+        30,
+        170
+      ],
+      [
+        190,
+        330
+      ],
+      [
+        462,
+        660
+      ],
+      [
+        900,
+        1040
+      ],
+      [
+        1090,
+        1236
+      ],
+      [
+        1330,
+        1520
+      ],
+      [
+        1615,
+        1790
+      ],
+      [
+        1910,
+        2050
+      ]
+    ],
+    "clear_frames": 1269,
+    "clear_seconds": 21.15,
+    "gaps": [
+      [
+        0,
+        30
+      ],
+      [
+        170,
+        190
+      ],
+      [
+        330,
+        462
+      ],
+      [
+        660,
+        900
+      ],
+      [
+        1040,
+        1090
+      ],
+      [
+        1236,
+        1330
+      ],
+      [
+        1520,
+        1615
+      ],
+      [
+        1790,
+        1910
+      ],
+      [
+        2050,
+        2304
+      ]
+    ],
+    "basis": "Author-marked editorial text. Overlapping clear frames count once."
+  },
+  "basis": "Editor labels. Inspect the decoded samples against the intended actions.",
+  "mode": "launch",
+  "beats": [
+    {
+      "frame": 0,
+      "kind": "product",
+      "label": "Kong gateway serving traffic from a targets list",
+      "feature": "",
+      "carry": "",
+      "motion": "hold",
+      "stop": 30,
+      "sample": 14,
+      "seconds": 0.5,
+      "lead": "image"
+    },
+    {
+      "frame": 30,
+      "kind": "copy",
+      "label": "Pain line 1",
+      "feature": "",
+      "line": "Your instances just changed.",
+      "role": "exception",
+      "carry": "the instance dots on the left",
+      "motion": "",
+      "stop": 96,
+      "sample": 62,
+      "seconds": 1.1,
+      "readable": 30,
+      "read_until": 170,
+      "read_frames": 140,
+      "read_seconds": 2.3333
+    },
+    {
+      "frame": 96,
+      "kind": "action",
+      "label": "An instance leaves the service",
+      "feature": "Nacos instances",
+      "carry": "",
+      "motion": "",
+      "stop": 168,
+      "sample": 131,
+      "seconds": 1.2,
+      "lead": "object"
+    },
+    {
+      "frame": 168,
+      "kind": "copy",
+      "label": "Pain line 2",
+      "feature": "",
+      "line": "Your Kong targets didn't.",
+      "role": "exception",
+      "carry": "the stale target row",
+      "motion": "",
+      "stop": 216,
+      "sample": 191,
+      "seconds": 0.8,
+      "readable": 190,
+      "read_until": 330,
+      "read_frames": 140,
+      "read_seconds": 2.3333
+    },
+    {
+      "frame": 216,
+      "kind": "result",
+      "label": "Traffic hits a dead target",
+      "feature": "",
+      "carry": "",
+      "motion": "contact",
+      "stop": 330,
+      "sample": 272,
+      "seconds": 1.9
+    },
+    {
+      "frame": 330,
+      "kind": "action",
+      "label": "Targets sit stale while requests drop",
+      "feature": "",
+      "carry": "",
+      "motion": "",
+      "stop": 439,
+      "sample": 384,
+      "seconds": 1.8167,
+      "lead": "image"
+    },
+    {
+      "frame": 439,
+      "kind": "copy",
+      "label": "Turn",
+      "feature": "",
+      "line": "One container keeps them in sync.",
+      "role": "promise",
+      "carry": "the typed command",
+      "motion": "type",
+      "stop": 470,
+      "sample": 454,
+      "seconds": 0.5167,
+      "readable": 462,
+      "read_until": 660,
+      "read_frames": 198,
+      "read_seconds": 3.3
+    },
+    {
+      "frame": 470,
+      "kind": "action",
+      "label": "docker run nacos-kong-sync types on",
+      "feature": "docker run",
+      "carry": "",
+      "motion": "",
+      "stop": 727,
+      "sample": 598,
+      "seconds": 4.2833,
+      "lead": "ui"
+    },
+    {
+      "frame": 727,
+      "kind": "effect",
+      "label": "The command becomes the live pipeline",
+      "feature": "",
+      "carry": "",
+      "motion": "lift",
+      "stop": 830,
+      "sample": 778,
+      "seconds": 1.7167,
+      "lead": "image"
+    },
+    {
+      "frame": 830,
+      "kind": "result",
+      "label": "Nacos instances flow through the pipe into Kong targets",
+      "feature": "sync",
+      "carry": "",
+      "motion": "",
+      "stop": 900,
+      "sample": 864,
+      "seconds": 1.1667,
+      "lead": "object"
+    },
+    {
+      "frame": 900,
+      "kind": "copy",
+      "label": "Data flow line",
+      "feature": "",
+      "line": "Instances become targets. Live.",
+      "role": "proof",
+      "carry": "the flowing particles",
+      "motion": "",
+      "stop": 1050,
+      "sample": 974,
+      "seconds": 2.5,
+      "readable": 900,
+      "read_until": 1040,
+      "read_frames": 140,
+      "read_seconds": 2.3333
+    },
+    {
+      "frame": 1050,
+      "kind": "action",
+      "label": "An instance deregisters, its target drains to weight 0",
+      "feature": "drain",
+      "carry": "",
+      "motion": "",
+      "stop": 1090,
+      "sample": 1069,
+      "seconds": 0.6667,
+      "lead": "object"
+    },
+    {
+      "frame": 1090,
+      "kind": "copy",
+      "label": "Weight line",
+      "feature": "",
+      "line": "Weights track every change.",
+      "role": "proof",
+      "carry": "the draining weight counter",
+      "motion": "",
+      "stop": 1180,
+      "sample": 1134,
+      "seconds": 1.5,
+      "readable": 1090,
+      "read_until": 1236,
+      "read_frames": 146,
+      "read_seconds": 2.4333
+    },
+    {
+      "frame": 1180,
+      "kind": "result",
+      "label": "The instance returns and the target is rebuilt",
+      "feature": "",
+      "carry": "",
+      "motion": "",
+      "stop": 1297,
+      "sample": 1238,
+      "seconds": 1.95,
+      "lead": "object"
+    },
+    {
+      "frame": 1297,
+      "kind": "product",
+      "label": "Real console topology view",
+      "feature": "",
+      "carry": "the mapping shape",
+      "motion": "cut",
+      "stop": 1330,
+      "sample": 1313,
+      "seconds": 0.55,
+      "lead": "ui"
+    },
+    {
+      "frame": 1330,
+      "kind": "copy",
+      "label": "Topology line",
+      "feature": "",
+      "line": "The whole mapping, at a glance.",
+      "role": "proof",
+      "carry": "the live status dots",
+      "motion": "",
+      "stop": 1520,
+      "sample": 1424,
+      "seconds": 3.1667,
+      "readable": 1330,
+      "read_until": 1520,
+      "read_frames": 190,
+      "read_seconds": 3.1667
+    },
+    {
+      "frame": 1520,
+      "kind": "action",
+      "label": "Status dots pulse; drift row is red",
+      "feature": "three-color status",
+      "carry": "",
+      "motion": "",
+      "stop": 1585,
+      "sample": 1552,
+      "seconds": 1.0833,
+      "lead": "ui"
+    },
+    {
+      "frame": 1585,
+      "kind": "product",
+      "label": "Real Grafana dashboard",
+      "feature": "",
+      "carry": "",
+      "motion": "cut",
+      "stop": 1615,
+      "sample": 1599,
+      "seconds": 0.5,
+      "lead": "ui"
+    },
+    {
+      "frame": 1615,
+      "kind": "copy",
+      "label": "Dashboard line",
+      "feature": "",
+      "line": "Drift turns red. P95 stays in view.",
+      "role": "proof",
+      "carry": "the P95 highlight",
+      "motion": "",
+      "stop": 1879,
+      "sample": 1746,
+      "seconds": 4.4,
+      "readable": 1615,
+      "read_until": 1790,
+      "read_frames": 175,
+      "read_seconds": 2.9167
+    },
+    {
+      "frame": 1879,
+      "kind": "copy",
+      "label": "Closing benefit",
+      "feature": "",
+      "line": "Stop babysitting Kong targets.",
+      "role": "promise",
+      "carry": "the mark forming",
+      "motion": "",
+      "stop": 2020,
+      "sample": 1949,
+      "seconds": 2.35,
+      "readable": 1910,
+      "read_until": 2050,
+      "read_frames": 140,
+      "read_seconds": 2.3333
+    },
+    {
+      "frame": 2020,
+      "kind": "brand",
+      "label": "The wordmark locks",
+      "feature": "",
+      "carry": "",
+      "motion": "",
+      "stop": 2060,
+      "sample": 2039,
+      "seconds": 0.6667,
+      "readable": 2050,
+      "read_until": 2060,
+      "read_frames": 10,
+      "read_seconds": 0.1667
+    },
+    {
+      "frame": 2060,
+      "kind": "action",
+      "label": "Repo, skill install and site appear under the mark",
+      "feature": "CTA",
+      "carry": "",
+      "motion": "",
+      "stop": 2304,
+      "sample": 2181,
+      "seconds": 4.0667,
+      "lead": "type"
+    }
+  ],
+  "features": [
+    "Nacos instances",
+    "docker run",
+    "sync",
+    "drain",
+    "three-color status",
+    "CTA"
+  ],
+  "frames_by_kind": {
+    "product": 93,
+    "action": 787,
+    "result": 301,
+    "context": 0,
+    "effect": 103,
+    "copy": 980,
+    "brand": 40
+  },
+  "product_frames": 1181,
+  "away_intervals": [
+    [
+      30,
+      96
+    ],
+    [
+      168,
+      216
+    ],
+    [
+      439,
+      470
+    ],
+    [
+      727,
+      830
+    ],
+    [
+      900,
+      1050
+    ],
+    [
+      1090,
+      1180
+    ],
+    [
+      1330,
+      1520
+    ],
+    [
+      1615,
+      2060
+    ]
+  ],
+  "questions": [
+    [
+      727,
+      "What visible detail links this beat to the next?"
+    ],
+    [
+      2060,
+      "Does the final frame identify the product?"
+    ]
+  ]
+}
