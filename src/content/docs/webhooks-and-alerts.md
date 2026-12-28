@@ -51,3 +51,21 @@ curl -sS -X POST http://127.0.0.1:8080/api/v1/registries/nacos-a/notify \
 - `nks_kong_request_duration_seconds` — Kong Admin API request duration.
 
 `GET /actuator/health` is public and requires no key. Structured JSON logs ship by default in ECS format (`NKS_LOG_FORMAT`: `ecs` / `logstash` / `gelf`), and every write operation produces an audit log line with source IP, action, object name, and result.
+
+## Grafana dashboard
+
+A Grafana dashboard for the metrics above is bundled with the Helm chart — 29 panels in six groups (sync loop, consistency, target changes, events, health, engine), with metric names corresponding one-to-one to the app's Micrometer registrations. The dashboard JSON ships at `charts/nacos-kong-sync/files/grafana-dashboard.json` in the main repository, and a `subscription` template variable filters all panels.
+
+**Path 1 — kube-prometheus-stack sidecar (recommended in cluster).** The `grafanaDashboard.enabled` value (default `false`) renders the dashboard as a ConfigMap labeled `grafana_dashboard: "1"`. With the Grafana sidecar's dashboards enabled (`sidecar.dashboards.enabled=true` + `sidecar.dashboards.label=grafana_dashboard`), it is loaded automatically from the Grafana namespace (`sidecar.dashboards.searchNamespace` controls the scope):
+
+```bash
+helm upgrade --install nacos-kong-sync oci://ghcr.io/wssaidong/charts/nacos-kong-sync \
+  --version 0.7.0 \
+  --namespace nacos-kong-sync --create-namespace \
+  --set existingSecret=nacos-kong-sync-api-key \
+  --set grafanaDashboard.enabled=true
+```
+
+**Path 2 — manual import.** Import `charts/nacos-kong-sync/files/grafana-dashboard.json` in Grafana (**Dashboards → New → Import**, Grafana 9+); pick the Prometheus datasource that scrapes the app when prompted, and set the `subscription` variable values as needed. The dashboard appears under **Dashboards → Nacos Kong Sync**.
+
+See the [Grafana dashboard section of the main repository README](https://github.com/wssaidong/nacos-kong-sync#grafana-dashboard) for ConfigMap/sidecar verification steps and live screenshots.

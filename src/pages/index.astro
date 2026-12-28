@@ -4,7 +4,7 @@ import { BASE, url } from '../lib/site';
 
 const title = 'nacos-kong-sync — Automatically sync Nacos service config changes to Kong gateway';
 const description =
-  'nacos-kong-sync watches Nacos service instances and applies them to Kong Upstreams and Targets, with multi-cluster replication, a web console, an admin API, CLI and MCP tooling, and reconciliation self-healing.';
+  'nacos-kong-sync watches Nacos service instances and applies them to Kong Upstreams and Targets, with multi-cluster replication, a web console with a live topology view, a bundled Grafana dashboard, an admin API, CLI and MCP tooling, and reconciliation self-healing.';
 ---
 
 <BaseLayout title={title} description={description} path="/" active="home">
@@ -63,7 +63,7 @@ const description =
           <span class="icon" aria-hidden="true">🤖</span>
           <h3>MCP Server &amp; CLI</h3>
           <p>
-            Drive everything through the <code>bin/nks</code> CLI or 15 MCP tools over stdio — thin clients
+            Drive everything through the <code>bin/nks</code> CLI or 16 MCP tools over stdio — thin clients
             of the admin API with semantics identical to REST. Plug the MCP server into Claude Code or any
             MCP client.
           </p>
@@ -85,6 +85,35 @@ const description =
             the targets from the last successful sync.
           </p>
         </div>
+        <div class="feature-card">
+          <span class="icon" aria-hidden="true">📊</span>
+          <h3>Grafana dashboard</h3>
+          <p>
+            A 29-panel dashboard (sync loop, consistency, target changes, events, health, engine) bundled
+            with the Helm chart — <code>grafanaDashboard.enabled=true</code> is the one switch, and the
+            rendered ConfigMap is auto-discovered by the kube-prometheus-stack sidecar. Manual JSON import
+            also works.
+          </p>
+        </div>
+        <div class="feature-card">
+          <span class="icon" aria-hidden="true">🕸️</span>
+          <h3>Topology view</h3>
+          <p>
+            The subscription detail drawer embeds a live SVG mapping of Nacos instances to Kong targets —
+            three-color status (online green / draining yellow / drift red) refreshed every 2 seconds,
+            with zero front-end dependencies.
+          </p>
+        </div>
+        <div class="feature-card">
+          <span class="icon" aria-hidden="true">🛟</span>
+          <h3>Explicit cleanup-failure recovery</h3>
+          <p>
+            A failed <code>cleanup=true</code> delete leaves the subscription in an explicit
+            <code>cleaning_failed</code> state instead of a silent gray zone. Recover via{' '}
+            <code>{'POST /api/v1/subscriptions/{name}/resume'}</code>: <code>resume_sync</code> keeps the
+            bindings, <code>continue_cleanup</code> finishes the delete.
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -100,16 +129,17 @@ const description =
   -e NKS_API_KEY=dev-key \
   -e NKS_DATA_DIR=/data \
   -v nks-data:/data \
-  ghcr.io/wssaidong/nacos-kong-sync:0.5.0</code></pre>
+  ghcr.io/wssaidong/nacos-kong-sync:0.7.0</code></pre>
         </div>
         <div class="install-block">
           <span class="label">Helm</span>
           <pre><code>kubectl create secret generic nacos-kong-sync-api-key \
   --from-literal=api-key='replace-with-a-long-random-key'
 helm install nacos-kong-sync oci://ghcr.io/wssaidong/charts/nacos-kong-sync \
-  --version 0.5.0 \
+  --version 0.7.0 \
   --namespace nacos-kong-sync --create-namespace \
-  --set existingSecret=nacos-kong-sync-api-key</code></pre>
+  --set existingSecret=nacos-kong-sync-api-key \
+  --set grafanaDashboard.enabled=true  # optional: bundle the Grafana dashboard</code></pre>
         </div>
         <div class="install-block">
           <span class="label">MCP · Claude Code</span>
@@ -158,6 +188,18 @@ helm install nacos-kong-sync oci://ghcr.io/wssaidong/charts/nacos-kong-sync \
             Subscription detail drawer: expected/actual target details, including Kong target id and weight.
           </figcaption>
         </figure>
+        <figure class="shot wide">
+          <img
+            src={`${BASE}/images/console-topology.png`}
+            alt="Topology view mapping Nacos instances to Kong targets with three-color status"
+            loading="lazy"
+          />
+          <figcaption>
+            New in v0.7.0 — the detail drawer's <em>Topology view</em> tab: a pure-SVG mapping of
+            subscription → Nacos instances → Kong targets, with three-color status (online green /
+            draining yellow / drift red) refreshed every 2 seconds.
+          </figcaption>
+        </figure>
         <figure class="shot">
           <img
             src={`${BASE}/images/console-subscription-drain.png`}
@@ -177,6 +219,17 @@ helm install nacos-kong-sync oci://ghcr.io/wssaidong/charts/nacos-kong-sync \
           />
           <figcaption>
             CLI (<code>bin/nks</code>) — a thin client of the admin API with semantics identical to REST.
+          </figcaption>
+        </figure>
+        <figure class="shot wide">
+          <img
+            src={`${BASE}/images/grafana-sync-loop.jpeg`}
+            alt="Grafana dashboard showing the sync loop and consistency panels"
+            loading="lazy"
+          />
+          <figcaption>
+            New in v0.7.0 — the Grafana dashboard bundled with the Helm chart (29 panels in six groups),
+            from the live demo environment. Enable with <code>--set grafanaDashboard.enabled=true</code>.
           </figcaption>
         </figure>
       </div>
